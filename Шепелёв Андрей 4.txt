@@ -1,0 +1,16 @@
+SELECT
+  s.scientific_director,
+  COUNT(*) AS active_supervisees_count,
+  CURRENT_DATE AS query_date
+FROM student s
+WHERE s.date_deduction IS NULL
+GROUP BY s.scientific_director
+HAVING COUNT(*) = (
+  SELECT MIN(cnt) FROM (
+    SELECT COUNT(*) AS cnt
+    FROM student
+    WHERE date_deduction IS NULL
+    GROUP BY scientific_director
+    ) sub
+)
+ORDER BY active_supervisees_count ASC;

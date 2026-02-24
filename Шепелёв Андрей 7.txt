@@ -1,0 +1,3 @@
+SELECT * FROM report
+EXCEPT
+SELECT * FROM report_2;

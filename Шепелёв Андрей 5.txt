@@ -1,0 +1,18 @@
+SELECT 
+  s.fio,
+  s.enrollment_date,
+  s.date_deduction,
+  v.date AS statement_date,
+  v.subject,
+  v.grade
+FROM student s
+JOIN statement v ON v.id_student = s.id_student
+WHERE s.date_deduction = CURRENT_DATE
+  AND v.control IN ('экзамен', 'к/р')
+  AND NOT EXISTS (
+    SELECT 1
+    FROM statement v2
+    WHERE v2.id_student = s.id_student
+      AND v2.control IN ('экзамен', 'к/р')
+      AND v2.grade NOT IN ('удовл', 'хор')
+  );

@@ -1,0 +1,18 @@
+SELECT
+  v.date,
+  v.id_statement,
+  s.fio AS fio_student,
+  l.fio AS fio_lecturer,
+  v.subject,
+  v.control,
+    CASE v.grade
+      WHEN 'не зачтено' THEN '-'
+      WHEN 'зачтено'     THEN '+'
+      WHEN 'отл'         THEN '5'
+      WHEN 'хор'         THEN '4'
+      WHEN 'удовл'       THEN '3'
+    END AS grade
+FROM statement v
+JOIN student s ON v.id_student = s.id
+JOIN lecturer l ON v.id_lecturer = l.id
+WHERE EXTRACT(YEAR FROM v.date) = 2023;

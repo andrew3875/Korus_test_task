@@ -1,0 +1,10 @@
+SELECT 
+  s.id_student, 
+  s.fio, 
+  s.dob, 
+  s.faculty, 
+  s.enrollment_date 
+FROM student s 
+WHERE Extract(year FROM s.enrollment_date) = 2021 
+  AND s.dob BETWEEN DATE '2006-07-01' 
+  AND DATE '2006-12-31';

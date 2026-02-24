@@ -1,0 +1,13 @@
+SELECT
+  g.name,
+  sp.faculty,
+  ep."Year",
+  ep.semester,
+  ROUND(AVG(ep.fact), 2) AS avg_actual_hours
+FROM ed_plan ep
+JOIN study_group g ON ep.id_group = g.id_group
+JOIN specialty sp ON g.id_specialty = sp.id_specialty
+WHERE ep.semester = 2
+GROUP BY g.name, sp.faculty, ep."Year", ep.semester
+HAVING AVG(ep.fact) > 60
+ORDER BY avg_actual_hours DESC;

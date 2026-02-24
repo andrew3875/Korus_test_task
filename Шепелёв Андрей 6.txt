@@ -1,0 +1,10 @@
+SELECT item, ed_course, num_students
+FROM (
+  SELECT 
+    item,
+    ed_course,
+    num_students,
+    ROW_NUMBER() OVER (PARTITION BY item ORDER BY num_students DESC) AS rank
+  FROM report
+) sub
+WHERE rank <= 3;
